@@ -16,7 +16,7 @@ export function createApi(dbPath = resolve('server/data/enquiries.sqlite')) {
     if (req.url === '/api/health' && req.method === 'GET') return send(200, {ok:true});
     if (req.url !== '/api/enquiries' && !req.url.startsWith('/api/admin/')) return send(404, {error:'Not found'});
     if (!['POST','PATCH','GET'].includes(req.method)) return send(405, {error:'Method not allowed'});
-    if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}` && req.headers.origin !== process.env.APP_ORIGIN && !['http://localhost:5176','http://127.0.0.1:5176'].includes(req.headers.origin)) return send(403,{error:'Origin not allowed'});
+    if (req.headers.origin && req.headers.origin !== `http://${req.headers.host}` && req.headers.origin !== process.env.APP_ORIGIN && !['http://localhost:5173','http://127.0.0.1:5173','http://localhost:5176','http://127.0.0.1:5176','http://localhost:4173','http://127.0.0.1:4173'].includes(req.headers.origin)) return send(403,{error:'Origin not allowed'});
     if (req.method !== 'GET' && !req.headers['content-type']?.startsWith('application/json')) return send(415,{error:'JSON required'});
     const now=Date.now();
     for (const [key,value] of limits) if(now-value.start>600000) limits.delete(key);
