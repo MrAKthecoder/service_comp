@@ -189,7 +189,7 @@ export function AboutPage() {
       />
       <section className="container about-grid">
         <div className="about-photo">
-          <img src={media.hero} alt="Illustrative independent-business scene" />
+          <img src={media.hero} alt="Illustrative independent-business scene" loading="lazy" decoding="async" />
           <span>Temporary studio visual · founder photo to follow</span>
         </div>
         <div>

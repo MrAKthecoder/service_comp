@@ -18,7 +18,7 @@ export function WorkPage() {
         {projects.map((p) => (
           <Link key={p.id} to={`/work/${p.id}`}>
             <div className="project-image">
-              <img src={p.image} alt={p.title + " concept"} loading="lazy" />
+              <img src={p.image} alt={p.title + " concept"} loading="lazy" decoding="async" />
               <span className="round-arrow">
                 <ArrowUpRight />
               </span>

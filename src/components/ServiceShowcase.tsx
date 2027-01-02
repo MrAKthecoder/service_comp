@@ -41,6 +41,8 @@ function WebsiteExample({ stage, onInteract }: Omit<Props, "id">) {
           <img
             src={media.architecture}
             alt="Property website concept with a modern home"
+            loading="lazy"
+            decoding="async"
           />
           <div>
             <span>SPACES FOR LIVING</span>
@@ -74,7 +76,7 @@ function WebsiteExample({ stage, onInteract }: Omit<Props, "id">) {
           NORTH.<span>Viewing planner</span>
         </div>
         <div className="phone-home">
-          <img src={media.architecture} alt="Selected property" />
+          <img src={media.architecture} alt="Selected property" loading="lazy" decoding="async" />
           <span>
             Garden residence<small>Private viewing</small>
           </span>
@@ -162,8 +164,10 @@ function SocialExample({ stage }: { stage: number }) {
               long way.
             </h4>
             <img
-              src="/images/editorial/mountain.jpg"
+              src="/images/editorial/mountain.webp"
               alt="Mountain summit beneath an open sky"
+              loading="lazy"
+              decoding="async"
             />
             <small>OUTSIDE IS CALLING.</small>
           </div>
@@ -175,8 +179,10 @@ function SocialExample({ stage }: { stage: number }) {
           <span>WED / PRODUCT MOMENT</span>
           <div className="daybreak-photo">
             <img
-              src="/images/editorial/forest.jpg"
+              src="/images/editorial/forest.webp"
               alt="Forested valley beneath a granite cliff, used in a campaign concept"
+              loading="lazy"
+              decoding="async"
             />
             <h4>
               Less scrolling.
@@ -227,7 +233,7 @@ function ContentExample({ stage }: { stage: number }) {
           <br />
           the making.
         </h3>
-        <img src={media.craft} alt="Craftsperson shaping pottery" />
+        <img src={media.craft} alt="Craftsperson shaping pottery" loading="lazy" decoding="async" />
         <span>01 / THE MAKER</span>
         <div className="editor-text-asset">
           A thoughtful object.
@@ -245,6 +251,8 @@ function ContentExample({ stage }: { stage: number }) {
           <img
             src={media.craft}
             alt="Portrait film concept showing a potter at work"
+            loading="lazy"
+            decoding="async"
           />
           <div className={`film-type film-type-${stage}`}>
             <small>THE MAKER SERIES</small>

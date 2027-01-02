@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   ArrowUpRight,
@@ -10,6 +10,38 @@ import {
 } from "lucide-react";
 import { heroStories, STORY_SECONDS, storyCuts } from "../data/heroStories";
 import { ServiceStoryArtwork } from "./ServiceStoryArtwork";
+
+const HeroIntro = memo(function HeroIntro() {
+  return (
+    <div className="story-hero-intro">
+      <span className="story-eyebrow">
+        <i /> SMALL BUSINESS. BIG POSSIBILITIES.
+      </span>
+      <h1>
+        Good things <br />
+        happen with <br />
+        <em>a little help.</em>
+      </h1>
+      <p>
+        Websites, marketing and automation for small businesses. <br />
+        Get found online, reach more customers and simplify your day.
+      </p>
+      <Link className="story-contact" to="/contact">
+        Let’s talk about your business <ArrowUpRight size={17} />
+      </Link>
+      <span className="story-watch-note">Nine services. Nine little stories.<br />Watch them unfold, one after another.</span>
+    </div>
+  );
+});
+
+const HeroFootnote = memo(function HeroFootnote() {
+  return (
+    <div className="story-hero-footnote">
+      <span>YOUR BUSINESS. OUR FOCUS.</span>
+      <span>Illustrated stories of what our services can do.</span>
+    </div>
+  );
+});
 
 export function HeroFilm() {
   const ref = useRef<HTMLElement>(null);
@@ -53,8 +85,9 @@ export function HeroFilm() {
     let frame = 0,
       previous = performance.now();
     const tick = (now: number) => {
-      if (now - previous >= 1000 / 30) {
-        const delta = Math.min(now - previous, 100) / 1000;
+      const elapsed = now - previous;
+      if (elapsed >= 1000 / 24) {
+        const delta = Math.min(elapsed, 100) / 1000;
         setPosition((p) => (p + delta) % (heroStories.length * STORY_SECONDS));
         previous = now;
       }
@@ -74,24 +107,7 @@ export function HeroFilm() {
       data-playing={playing && visible && tabVisible}
     >
       <div className="story-hero-layout">
-        <div className="story-hero-intro">
-          <span className="story-eyebrow">
-            <i /> SMALL BUSINESS. BIG POSSIBILITIES.
-          </span>
-          <h1>
-            Good things <br />
-            happen with <br />
-            <em>a little help.</em>
-          </h1>
-          <p>
-            Websites, marketing and automation for small businesses. <br />
-            Get found online, reach more customers and simplify your day.
-          </p>
-          <Link className="story-contact" to="/contact">
-            Let’s talk about your business <ArrowUpRight size={17} />
-          </Link>
-          <span className="story-watch-note">Nine services. Nine little stories.<br />Watch them unfold, one after another.</span>
-        </div>
+        <HeroIntro />
         <div className="story-cinema">
           <div className="story-cinema-heading">
             <div>
@@ -219,10 +235,7 @@ export function HeroFilm() {
           </button>
         ))}
       </div>
-      <div className="story-hero-footnote">
-        <span>YOUR BUSINESS. OUR FOCUS.</span>
-        <span>Illustrated stories of what our services can do.</span>
-      </div>
+      <HeroFootnote />
     </section>
   );
 }

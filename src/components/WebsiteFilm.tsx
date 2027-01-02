@@ -49,6 +49,7 @@ export function WebsiteFilm({
     () => !matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   const [visible, setVisible] = useState(false);
+  const [tabVisible, setTabVisible] = useState(!document.hidden);
   const ref = useRef<HTMLElement>(null);
   const shot = Math.min(5, Math.floor(time / 5));
   useEffect(() => {
@@ -57,34 +58,37 @@ export function WebsiteFilm({
       { threshold: 0.2 },
     );
     if (ref.current) observer.observe(ref.current);
+    const onVisibility = () => setTabVisible(!document.hidden);
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     const stop = () => {
       if (media.matches) setPlaying(false);
     };
+    document.addEventListener("visibilitychange", onVisibility);
     media.addEventListener("change", stop);
     return () => {
       observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
       media.removeEventListener("change", stop);
     };
   }, []);
   useEffect(() => {
-    if (!playing || !visible) return;
+    if (!playing || !visible || !tabVisible) return;
     let previous = performance.now();
     const timer = setInterval(() => {
       const now = performance.now();
       const delta = (now - previous) / 1000;
       previous = now;
-      if (!document.hidden) setTime((t) => Math.min(30, t + delta));
+      setTime((t) => Math.min(30, t + delta));
     }, 100);
     return () => clearInterval(timer);
-  }, [playing, visible]);
+  }, [playing, visible, tabVisible]);
   useEffect(() => {
     if (time >= 30) setPlaying(false);
   }, [time]);
   return (
     <section
       ref={ref}
-      className={`website-film ${playing && visible ? "wf-playing" : "wf-paused"}`}
+      className={`website-film ${playing && visible && tabVisible ? "wf-playing" : "wf-paused"}`}
       aria-label={`${title} A 30-second illustrated story`}
     >
       <div className="wf-top">

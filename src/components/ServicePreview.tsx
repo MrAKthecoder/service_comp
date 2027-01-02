@@ -16,6 +16,8 @@ export function ServicePreview({ id, stage }: { id: string; stage: number }) {
           <img
             src={media.architecture}
             alt="Illustrative property photography"
+            loading="lazy"
+            decoding="async"
           />
           <span>YOUR BUSINESS</span>
         </div>
@@ -37,6 +39,8 @@ export function ServicePreview({ id, stage }: { id: string; stage: number }) {
             <img
               src={media.architecture}
               alt="Example property marketing design"
+              loading="lazy"
+              decoding="async"
             />
             <div>
               <small>YOUR PROPERTY BUSINESS</small>
@@ -115,7 +119,7 @@ export function ServicePreview({ id, stage }: { id: string; stage: number }) {
     return (
       <div className="ad-scene">
         <div className="detail-ad">
-          <img src={media.architecture} alt="Example property advertisement" />
+          <img src={media.architecture} alt="Example property advertisement" loading="lazy" decoding="async" />
           <span>EXAMPLE AD CREATIVE</span>
           <h3>
             Find your

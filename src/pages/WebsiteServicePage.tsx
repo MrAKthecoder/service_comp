@@ -194,8 +194,9 @@ export function WebsiteServicePage() {
             </div>
             <div className="ws-example-hero">
               <img
-                src="/images/editorial/home.jpg"
+                src="/images/editorial/home.webp"
                 alt="Contemporary home shown in a property business website concept"
+                decoding="async"
               />
               <div className="ws-example-copy">
                 <span>
@@ -327,8 +328,10 @@ export function WebsiteServicePage() {
                       Find your next home <span>⌕</span>
                     </div>
                     <img
-                      src="/images/editorial/home.jpg"
+                      src="/images/editorial/home.webp"
                       alt="A home in a property listing"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="ws-listing-caption">
                       <strong>Garden residence</strong>
@@ -338,8 +341,10 @@ export function WebsiteServicePage() {
                 ) : step === 1 ? (
                   <>
                     <img
-                      src="/images/editorial/home.jpg"
+                      src="/images/editorial/home.webp"
                       alt="Property detail preview"
+                      loading="lazy"
+                      decoding="async"
                     />
                     <div className="ws-listing-caption">
                       <strong>A little more room to live.</strong>

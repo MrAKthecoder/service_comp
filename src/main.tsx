@@ -16,11 +16,11 @@ import "./styles/service-showcase.css";
 import "./styles/service-editorial.css";
 import "./styles/service-cinema.css";
 import "./styles/site-polish.css";
+import "./styles/hero-film.css";
+import "./styles/green-highlights.css";
+import "./styles/why-forma.css";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <App />
   </StrictMode>,
 );
-import "./styles/hero-film.css";
-import "./styles/green-highlights.css";
-import "./styles/why-forma.css";

@@ -17,13 +17,17 @@ export function ServiceReel({
     <div className={`service-reel reel-frame-${stage}`}>
       <img
         className="reel-landscape reel-landscape-a"
-        src="/images/editorial/mountain.jpg"
+        src="/images/editorial/mountain.webp"
         alt="Mountain landscape in an illustrative outdoor campaign"
+        loading="lazy"
+        decoding="async"
       />
       <img
         className="reel-landscape reel-landscape-b"
-        src="/images/editorial/forest.jpg"
+        src="/images/editorial/forest.webp"
         alt="Forested valley in an illustrative outdoor campaign"
+        loading="lazy"
+        decoding="async"
       />
       <div className="reel-shade" />
       <div className="reel-brand">

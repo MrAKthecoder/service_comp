@@ -81,7 +81,7 @@ export function ExampleGallery({
             onClick={() => onPreview(e.service)}
             aria-label={`Preview ${e.title}`}
           >
-            <img src={e.image} alt={e.category + " concept"} loading="lazy" />
+            <img src={e.image} alt={e.category + " concept"} loading="lazy" decoding="async" />
             <span className="example-category">{e.category}</span>
             <span className="example-play">
               <Play size={18} fill="currentColor" />

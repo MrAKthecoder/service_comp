@@ -1,11 +1,11 @@
 // Replace the working brand and contact details here when they are ready.
 export const site = { name: "FORMA", email: "", whatsapp: "", bookingUrl: "" };
 export const media = {
-  hero: "/images/hero.png",
-  coffee: "/images/coffee.png",
-  craft: "/images/craft.png",
-  architecture: "/images/architecture.png",
-  campaign: "/images/campaign.png",
+  hero: "/images/hero.webp",
+  coffee: "/images/coffee.webp",
+  craft: "/images/craft.webp",
+  architecture: "/images/architecture.webp",
+  campaign: "/images/campaign.webp",
 };
 // Set a real video URL here later. Empty values show an honest interactive preview.
 export const videos: Record<string, string> = {

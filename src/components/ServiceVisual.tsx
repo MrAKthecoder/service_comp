@@ -18,6 +18,7 @@ function WebsiteScreen() {
         src={media.architecture}
         alt="Concept architecture website"
         loading="lazy"
+        decoding="async"
       />
       <div className="sample-nav">
         <b>NORTH STUDIO</b>
@@ -104,6 +105,7 @@ export function ServiceVisual({
               src={media.architecture}
               alt="Architecture studio concept"
               loading="lazy"
+              decoding="async"
             />
             <div>
               <strong>North Studio</strong>
@@ -147,6 +149,7 @@ export function ServiceVisual({
                       ][i % 4]
                     }
                     loading="lazy"
+                    decoding="async"
                     alt={`Sample post ${i + 1}`}
                   />
                 )}
@@ -168,6 +171,7 @@ export function ServiceVisual({
           src={media.craft}
           alt="Ceramic artist at work — concept Reel"
           loading="lazy"
+          decoding="async"
         />
         <div className="reel-frame">
           <div className="reel-top">
@@ -206,6 +210,7 @@ export function ServiceVisual({
               src={media.campaign}
               alt="Fictional citrus beverage campaign"
               loading="lazy"
+              decoding="async"
             />
             <h3>
               A brighter
